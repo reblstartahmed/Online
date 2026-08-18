@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>ريبل ستارت | Rebl Start</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+                   GLOBAL RESET & BASE
+                   ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --primary-glow: rgba(37, 99, 235, 0.35);
+            --primary-subtle: rgba(37, 99, 235, 0.12);
+            --bg-dark: #070b1a;
+            --bg-card: rgba(15, 23, 52, 0.65);
+            --bg-card-hover: rgba(20, 30, 65, 0.8);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-glass: rgba(255, 255, 255, 0.06);
+            --radius: 18px;
+            --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.45);
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ============================================================
+                   SCROLLBAR
+                   ============================================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* ============================================================
+                   UTILITY
+                   ============================================================ */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-pad {
+            padding: 80px 0 60px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4.5vw, 48px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: clamp(16px, 1.4vw, 20px);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 42px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            box-shadow: 0 4px 24px var(--primary-glow);
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            min-height: 58px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 60px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 40px var(--primary-glow);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-primary .shimmer {
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: rotate(25deg);
+            animation: shimmerMove 3.6s infinite linear;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerMove {
+            0% {
+                left: -60%;
+            }
+            100% {
+                left: 120%;
+            }
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 34px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            border: 2px solid var(--primary);
+            border-radius: 60px;
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.35s ease;
+            text-decoration: none;
+            min-height: 54px;
+            position: relative;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--primary-glow);
+        }
+
+        /* ============================================================
+                   HEADER (STICKY)
+                   ============================================================ */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 8px 12px;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            background: transparent;
+            backdrop-filter: none;
+            box-shadow: none;
+            min-height: 50px;
+        }
+
+        .site-header.scrolled {
+            background: rgba(2, 7, 20, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .header-text {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-text .fire {
+            color: #f97316;
+        }
+
+        .header-timer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            direction: ltr;
+        }
+
+        .header-timer .time-block {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-timer .time-block .num {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary-light);
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .header-timer .time-block .label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-right: 2px;
+        }
+
+        .header-timer .sep {
+            color: var(--text-muted);
+            font-weight: 300;
+            font-size: 14px;
+        }
+
+        /* --- Header Mobile --- */
+        @media (max-width: 768px) {
+            .site-header {
+                padding: 6px 10px;
+                min-height: 44px;
+            }
+            .header-inner {
+                font-size: 12px;
+                gap: 4px 10px;
+            }
+            .header-text {
+                font-size: 11px;
+                white-space: normal;
+            }
+            .header-timer {
+                font-size: 11px;
+                gap: 4px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .header-timer .time-block {
+                padding: 1px 6px;
+                font-size: 10px;
+            }
+            .header-timer .time-block .num {
+                font-size: 12px;
+                min-width: 16px;
+            }
+            .header-timer .time-block .label {
+                font-size: 8px;
+            }
+            .header-timer .sep {
+                font-size: 11px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .section-pad {
+                padding: 60px 0 40px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .site-header {
+                padding: 4px 8px;
+                min-height: 38px;
+            }
+            .header-inner {
+                font-size: 10px;
+                gap: 2px 6px;
+            }
+            .header-text {
+                font-size: 10px;
+            }
+            .header-timer {
+                font-size: 10px;
+                gap: 2px;
+            }
+            .header-timer .time-block {
+                padding: 1px 4px;
+                font-size: 9px;
+            }
+            .header-timer .time-block .num {
+                font-size: 10px;
+                min-width: 14px;
+            }
+            .header-timer .time-block .label {
+                font-size: 7px;
+            }
+            .header-timer .sep {
+                font-size: 9px;
+            }
+        }
+
+        /* ============================================================
+                   MAIN CONTENT PADDING (avoid header overlap)
+                   ============================================================ */
+        .main-content {
+            padding-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding-top: 70px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .main-content {
+                padding-top: 62px;
+            }
+        }
+
+        /* ============================================================
+                   HERO
+                   ============================================================ */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 40px 0 60px;
+        }
+
+        /* Gradient mesh background */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(37, 99, 235, 0.18) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, rgba(37, 99, 235, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.04) 0%, transparent 70%),
+                var(--bg-dark);
+        }
+
+        /* Floating geometric shapes */
+        .hero-shapes {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .hero-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            background: var(--primary);
+            animation: floatShape 18s infinite alternate ease-in-out;
+        }
+
+        .hero-shapes .shape:nth-child(1) {
+            width: 340px;
+            height: 340px;
+            top: -80px;
+            right: -60px;
+            animation-duration: 22s;
+            opacity: 0.08;
+        }
+
+        .hero-shapes .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: 40px;
+            left: -40px;
+            animation-duration: 16s;
+            animation-delay: -4s;
+            opacity: 0.10;
+            background: var(--primary-light);
+        }
+
+        .hero-shapes .shape:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            left: 15%;
+            animation-duration: 20s;
+            animation-delay: -8s;
+            opacity: 0.06;
+            background: #60a5fa;
+        }
+
+        .hero-shapes .shape:nth-child(4) {
+            width: 260px;
+            height: 260px;
+            bottom: -60px;
+            right: 10%;
+            animation-duration: 24s;
+            animation-delay: -2s;
+            opacity: 0.05;
+            background: var(--primary);
+        }
+
+        .hero-shapes .shape:nth-child(5) {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            right: 25%;
+            animation-duration: 14s;
+            animation-delay: -6s;
+            opacity: 0.12;
+            background: #93c5fd;
+        }
+
+        @keyframes floatShape {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -40px) scale(1.05) rotate(8deg);
+            }
+            66% {
+                transform: translate(-20px, 30px) scale(0.95) rotate(-6deg);
+            }
+            100% {
+                transform: translate(15px, -20px) scale(1.02) rotate(4deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.18);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            padding: 6px 22px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            animation: pulseBadge 2.8s infinite ease-in-out;
+        }
+
+        @keyframes pulseBadge {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6.5vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 85%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 2.4vw, 30px);
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 1.3vw, 20px);
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .hero .btn-group .btn-primary {
+            font-size: 18px;
+            padding: 16px 44px;
+        }
+
+        .hero .btn-group .btn-secondary {
+            font-size: 16px;
+            padding: 14px 32px;
+        }
+
+        @media (max-width: 480px) {
+            .hero .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero .btn-group .btn-primary,
+            .hero .btn-group .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            .hero-badge {
+                font-size: 12px;
+                padding: 4px 16px;
+            }
+        }
+
+        /* ============================================================
+                   MODULES (What You'll Learn) — Single Column
+                   ============================================================ */
+        .modules-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 24px 30px;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-glass);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-subtle), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            border-radius: var(--radius);
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px) scale(1.005);
+            background: var(--bg-card-hover);
+            border-color: rgba(37, 99, 235, 0.25);
+            box-shadow: 0 12px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .module-card:hover::before {
+            opacity: 1;
+        }
+
+        .module-num {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .module-content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .module-content h3 {
+            font-size: clamp(17px, 1.3vw, 21px);
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .module-content p {
+            font-size: clamp(14px, 1vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        @media (max-width: 640px) {
+            .module-card {
+                padding: 18px 18px;
+                gap: 14px;
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .module-num {
+                width: 38px;
+                height: 38px;
+                font-size: 15px;
+                flex-shrink: 0;
+            }
+            .module-content h3 {
+                font-size: 16px;
+            }
+            .module-content p {
+                font-size: 14px;
+            }
+        }
+
+        /* ============================================================
+                   CTA DIVIDER
+                   ============================================================ */
+        .cta-divider {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        /* ============================================================
+                   FEATURES (3 items)
+                   ============================================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 30px 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(37, 99, 235, 0.25);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-item .icon-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-subtle);
+            color: var(--primary-light);
+            font-size: 26px;
+            margin-bottom: 16px;
+            transition: 0.3s;
+        }
+
+        .feature-item:hover .icon-wrap {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .feature-item h4 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .feature-item p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* ============================================================
+                   BONUSES (4 items)
+                   ============================================================ */
+        .bonuses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .bonus-item {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 26px 18px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .bonus-item:hover {
+            transform: translateY(-4px);
+            border-color: rgba(37, 99, 235, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .bonus-item .bonus-icon {
+            font-size: 32px;
+            color: var(--primary-light);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .bonus-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        /* ============================================================
+                   SUCCESS STORY
+                   ============================================================ */
+        .story-box {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 40px 48px;
+            box-shadow: var(--shadow-glass);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-box::before {
+            content: '\201C';
+            position: absolute;
+            top: -20px;
+            right: 24px;
+            font-size: 120px;
+            color: rgba(37, 99, 235, 0.12);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .story-box p {
+            font-size: clamp(16px, 1.2vw, 19px);
+            color: var(--text-secondary);
+            line-height: 1.9;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 640px) {
+            .story-box {
+                padding: 28px 20px;
+            }
+            .story-box::before {
+                font-size: 80px;
+                top: -10px;
+                right: 14px;
+            }
+        }
+
+        /* ============================================================
+                   YOUR CHOICE (2 cards)
+                   ============================================================ */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .choice-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius);
+            padding: 34px 28px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .choice-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        .choice-card.positive {
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .choice-card.positive:hover {
+            border-color: var(--primary);
+        }
+
+        .choice-card .choice-icon {
+            font-size: 40px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .choice-card.negative .choice-icon {
+            color: #ef4444;
+        }
+
+        .choice-card.positive .choice-icon {
+            color: var(--primary-light);
+        }
+
+        .choice-card h4 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .choice-card p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .choice-card .btn-primary {
+            font-size: 16px;
+            padding: 14px 32px;
+            min-height: 50px;
+        }
+
+        @media (max-width: 480px) {
+            .choice-card .btn-primary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ============================================================
+                   VALUE & PRICING (NO PRICES)
+                   ============================================================ */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 820px;
+            margin: 0 auto 32px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 14px 20px;
+            transition: 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .value-item:hover {
+            border-color: rgba(37, 99, 235, 0.2);
+            transform: translateX(4px);
+        }
+
+        .value-item i {
+            color: var(--primary-light);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .value-separator {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            padding: 16px 0 8px;
+            position: relative;
+        }
+
+        .value-separator::before,
+        .value-separator::after {
+            content: '';
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            left: 10%;
+            right: 10%;
+        }
+
+        .value-separator::before {
+            top: 0;
+        }
+        .value-separator::after {
+            bottom: 0;
+        }
+
+        .value-separator span {
+            background: var(--bg-dark);
+            padding: 0 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .value-total {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin: 20px 0 28px;
+        }
+
+        .value-total strong {
+            color: var(--primary-light);
+        }
+
+        .value-cta-wrap {
+            text-align: center;
+        }
+
+        /* ============================================================
+                   FAQ (Accordion)
+                   ============================================================ */
+        .faq-list {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(37, 99, 235, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 24px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-align: right;
+        }
+
+        .faq-question:hover {
+            color: var(--primary-light);
+        }
+
+        .faq-question .faq-icon {
+            flex-shrink: 0;
+            font-size: 18px;
+            color: var(--primary-light);
+            transition: transform 0.4s ease;
+        }
+
+        .faq-item.active .faq-question .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.3s ease;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 24px 22px;
+        }
+
+        @media (max-width: 480px) {
+            .faq-question {
+                font-size: 15px;
+                padding: 14px 16px;
+            }
+            .faq-answer {
+                font-size: 14px;
+            }
+            .faq-item.active .faq-answer {
+                padding: 0 16px 18px;
+            }
+        }
+
+        /* ============================================================
+                   SOCIAL PROOF NOTIFICATIONS (bottom-left)
+                   ============================================================ */
+        .notification-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 340px;
+            width: calc(100% - 60px);
+            pointer-events: none;
+        }
+
+        .notification {
+            background: rgba(10, 18, 40, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            border-radius: 14px;
+            padding: 10px 16px 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            pointer-events: auto;
+            animation: slideInNotif 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .notification.hiding {
+            opacity: 0;
+            transform: translateX(-40px) scale(0.96);
+        }
+
+        @keyframes slideInNotif {
+            0% {
+                opacity: 0;
+                transform: translateX(-40px) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .notification .notif-avatar {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 2px 12px var(--primary-glow);
+        }
+
+        .notification .notif-text {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .notification .notif-text .name {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .notification .notif-text .flag {
+            font-size: 15px;
+        }
+
+        .notification .notif-close {
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0 2px;
+            transition: 0.2s;
+            line-height: 1;
+        }
+
+        .notification .notif-close:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 640px) {
+            .notification-container {
+                bottom: 16px;
+                left: 16px;
+                max-width: 280px;
+                width: calc(100% - 32px);
+            }
+            .notification {
+                font-size: 12px;
+                padding: 8px 12px 8px 10px;
+                gap: 10px;
+                border-radius: 12px;
+            }
+            .notification .notif-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+            .notification .notif-text .flag {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .notification-container {
+                bottom: 12px;
+                left: 12px;
+                max-width: 240px;
+                width: calc(100% - 24px);
+            }
+            .notification {
+                font-size: 11px;
+                padding: 6px 10px 6px 8px;
+                gap: 8px;
+            }
+            .notification .notif-avatar {
+                width: 24px;
+                height: 24px;
+                font-size: 10px;
+            }
+        }
+
+        /* ============================================================
+                   FOOTER
+                   ============================================================ */
+        .site-footer {
+            text-align: center;
+            padding: 36px 20px 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        /* ============================================================
+                   RESPONSIVE TWEAKS
+                   ============================================================ */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: clamp(24px, 5vw, 32px);
+            }
+            .hero h1 {
+                font-size: clamp(30px, 7vw, 42px);
+            }
+            .hero h2 {
+                font-size: clamp(17px, 2.8vw, 22px);
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            .bonuses-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .choice-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            .value-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bonuses-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+            }
+            .value-grid {
+                grid-template-columns: 1fr;
+                max-width: 360px;
+            }
+            .hero .btn-group .btn-primary {
+                font-size: 16px;
+                padding: 14px 28px;
+                min-height: 50px;
+            }
+            .hero .btn-group .btn-secondary {
+                font-size: 14px;
+                padding: 12px 24px;
+                min-height: 46px;
+            }
+            .cta-divider .btn-primary {
+                font-size: 16px;
+                padding: 14px 28px;
+                min-height: 50px;
+                width: 100%;
+                justify-content: center;
+            }
+            .value-cta-wrap .btn-primary {
+                font-size: 16px;
+                padding: 14px 28px;
+                min-height: 50px;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ============================================================
+                   TYPING CURSOR
+                   ============================================================ */
+        .typing-cursor::after {
+            content: '|';
+            display: inline-block;
+            animation: blink 0.9s infinite step-end;
+            color: var(--primary-light);
+            font-weight: 300;
+            margin-right: 2px;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    HEADER (Sticky)
+    ============================================================ -->
+    <header class="site-header" id="siteHeader" role="banner">
+        <div class="header-inner">
+            <span class="header-text">
+                <span class="fire">🔥</span> عرض خاص بخصم ضخم لفترة محدودة - استغل الفرصة قبل انتهاء العرض!
+            </span>
+            <span class="header-timer" id="headerTimer" dir="ltr">
+                <span class="time-block">
+                    <span class="num" id="days">00</span>
+                    <span class="label">يوم</span>
+                </span>
+                <span class="sep">:</span>
+                <span class="time-block">
+                    <span class="num" id="hours">00</span>
+                    <span class="label">س</span>
+                </span>
+                <span class="sep">:</span>
+                <span class="time-block">
+                    <span class="num" id="minutes">00</span>
+                    <span class="label">د</span>
+                </span>
+                <span class="sep">:</span>
+                <span class="time-block">
+                    <span class="num" id="seconds">00</span>
+                    <span class="label">ث</span>
+                </span>
+            </span>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main class="main-content" id="mainContent">
+
+        <!-- ============================================================
+        HERO
+        ============================================================ -->
+        <section class="hero" id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-shapes">
+                <span class="shape"></span>
+                <span class="shape"></span>
+                <span class="shape"></span>
+                <span class="shape"></span>
+                <span class="shape"></span>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-badge">🔥 خصم ضخم - عرض لفترة محدودة</div>
+
+                <h1 id="heroHeadline">
+                    الذكاء الاصطناعي هو مفتاح بداية مشروعك الخاص
+                </h1>
+
+                <h2 id="heroSubheadline">
+                    اكتشف كيف تحول معرفتك بالذكاء الاصطناعي إلى مشروع رقمي ناجح من الصفر
+                </h2>
+
+                <p id="heroDesc">
+                    في عالم سريع التغير، بقى الذكاء الاصطناعي هو السلاح اللي بيفرق بين النجاح والوقوف في مكانك.
+                    مع <strong>ريبل ستارت</strong>، هتتعلم خطوة بخطوة إزاي تستغل أدوات الذكاء الاصطناعي عشان
+                    تبدأ مشروعك الخاص وتحقق دخل حقيقي — من غير ما تحتاج خبرة سابقة أو رأس مال كبير.
+                </p>
+
+                <div class="btn-group">
+                    <a href="https://www.tekrams.com/product/bf753f4b-f674-4864-ae63-9dd26145c3fa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary">
+                    <span>استغل الخصم الآن</span>
+                    <span class="shimmer"></span>
+                    <i class="fas fa-arrow-left" style="position:relative;z-index:2;"></i>
+                </a>
+                <a href="#modules" class="btn-secondary">
+                    <i class="fas fa-arrow-down"></i> اكتشف المحتوى
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    WHAT YOU'LL LEARN — 8 MODULES (Single Column)
+    ============================================================ -->
+    <section class="section-pad" id="modules">
+        <div class="container">
+            <h2 class="section-title">ماذا ستتعلم في ريبل ستارت؟</h2>
+            <p class="section-sub">8 وحدات متكاملة تأخذك من الصفر إلى الاحتراف خطوة بخطوة</p>
+
+            <div class="modules-grid">
+                <!-- 1 -->
+                <div class="module-card">
+                    <div class="module-num">١</div>
+                    <div class="module-content">
+                        <h3>بناء عقلية النجاح</h3>
+                        <p>ازاي تفكر زي الناجحين وتتغلب على الخوف من البداية، وتزرع جواك الثقة اللي تخليك تستمر حتى لو واجهت صعوبات. العقلية هي الأساس، وبدونها أي خطوة هتبقى متعثرة.</p>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="module-card">
+                    <div class="module-num">٢</div>
+                    <div class="module-content">
+                        <h3>اختيار أفضل مجال مربح</h3>
+                        <p>إزاي تختار المجال المناسب ليك بناءً على مهاراتك واهتماماتك، وكمان نعلمك الطريقة اللي تميز المجالات المربحة من اللي مش هتدي نتيجة، عشان تبدأ بمكان صح.</p>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="module-card">
+                    <div class="module-num">٣</div>
+                    <div class="module-content">
+                        <h3>إنشاء حسابات احترافية</h3>
+                        <p>هنوريك ازاي تعمل حسابات على منصات السوشيال ميديا بشكل احترافي يلفت النظر، ويكون عندك هوية واضحة تخلي الناس تثق فيك وتتابعك من أول نظرة.</p>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="module-card">
+                    <div class="module-num">٤</div>
+                    <div class="module-content">
+                        <h3>استراتيجيات نمو الحسابات والقنوات</h3>
+                        <p>نفهمك خوارزميات المنصات المختلفة وإزاي تكتب محتوى يخلي الخوارزمية تشتغل لصالحك، وتجذب متابعين حقيقيين مهتمين بمجالك، مش مجرد أرقام وهمية.</p>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="module-card">
+                    <div class="module-num">٥</div>
+                    <div class="module-content">
+                        <h3>إنشاء وبيع المنتجات الرقمية</h3>
+                        <p>هتتعلم إزاي تصمم منتجات رقمية باستخدام الذكاء الاصطناعي، وتحدد سعرها، وتسوق ليها بطريقة تخلي الناس تشتري بدون ما تحس إنها بتدفع كتير، وتبدأ تجيب أرباح من أول يوم.</p>
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="module-card">
+                    <div class="module-num">٦</div>
+                    <div class="module-content">
+                        <h3>إنشاء متجر إلكتروني + صفحات هبوط بالذكاء الاصطناعي</h3>
+                        <p>هنعلمك تطلع متجر إلكتروني كامل وتصمم صفحات هبوط احترافية باستخدام أدوات الذكاء الاصطناعي، من غير ما تحتاج خبرة في البرمجة أو التصميم، وتبدأ تبيع مباشرة.</p>
+                    </div>
+                </div>
+                <!-- 7 -->
+                <div class="module-card">
+                    <div class="module-num">٧</div>
+                    <div class="module-content">
+                        <h3>أسرار التسويق بالمحتوى</h3>
+                        <p>إزاي تكتب محتوى جذاب يخلي الناس تثق فيك وتشتري منك، وتستخدم تقنيات التسويق النفسي اللي تخلي العميل ياخد قرار الشراء بسرعة وبكل ثقة.</p>
+                    </div>
+                </div>
+                <!-- 8 -->
+                <div class="module-card">
+                    <div class="module-num">٨</div>
+                    <div class="module-content">
+                        <h3>مونتاج الفيديوهات (٣ أساليب)</h3>
+                        <p>هتتعلم ٣ طرق مختلفة لمونتاج الفيديوهات باستخدام أدوات بسيطة، من المونتاج السريع للمحتوى اليومي، للفيديوهات الطويلة والقصص المؤثرة اللي بتجذب المشاهدين وتخليهم يتابعونك.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA after modules -->
+            <div class="cta-divider" style="margin-top:40px;">
+                <a href="https://www.tekrams.com/product/bf753f4b-f674-4864-ae63-9dd26145c3fa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary">
+                <span>انضم الآن وابدأ رحلتك</span>
+                <span class="shimmer"></span>
+                <i class="fas fa-arrow-left" style="position:relative;z-index:2;"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+UNIQUE FEATURES (3 items)
+============================================================ -->
+<section class="section-pad" style="padding-top:20px;">
+    <div class="container">
+        <h2 class="section-title">إليك ما ستتمكن من الوصول إليه</h2>
+        <p class="section-sub">مميزات حصرية تضعك على طريق النجاح منذ اللحظة الأولى</p>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <span class="icon-wrap"><i class="fas fa-layer-group"></i></span>
+                <h4>٨ وحدات من الصفر إلى الاحتراف</h4>
+                <p>خريطة كاملة خطوة بخطوة تغطي كل ما تحتاجه من البداية حتى تصبح محترفًا في مجالك.</p>
+            </div>
+            <div class="feature-item">
+                <span class="icon-wrap"><i class="fas fa-rocket"></i></span>
+                <h4>مشروع ناجح مع الآف الأشخاص</h4>
+                <p>استراتيجيات مجربة حققت نجاحاً كبيراً مع آلاف الأشخاص الذين بدأوا من الصفر مثلك.</p>
+            </div>
+            <div class="feature-item">
+                <span class="icon-wrap"><i class="fas fa-users"></i></span>
+                <h4>مجتمع خاص للدعم المباشر</h4>
+                <p>اسأل أي سؤال، احصل على المساعدة الفورية من مجتمع طموح يدعمك في كل خطوة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+FREE BONUSES (4 items)
+============================================================ -->
+<section class="section-pad" style="padding-top:20px;">
+    <div class="container">
+        <h2 class="section-title">هدايا مدفوعة ستحصل عليها مجاناً</h2>
+        <p class="section-sub">بونصات حصرية تزيد من قيمة كورسك وتسرع من نجاحك</p>
+
+        <div class="bonuses-grid">
+            <div class="bonus-item">
+                <span class="bonus-icon"><i class="fas fa-box-open"></i></span>
+                <h4>منتجات رقمية جاهزة للبيع فوراً</h4>
+            </div>
+            <div class="bonus-item">
+                <span class="bonus-icon"><i class="fas fa-lightbulb"></i></span>
+                <h4>٥٠ فكرة منتجات رقمية ناجحة</h4>
+            </div>
+            <div class="bonus-item">
+                <span class="bonus-icon"><i class="fas fa-book"></i></span>
+                <h4>كتاب "هندسة الذات" مجاناً</h4>
+            </div>
+            <div class="bonus-item">
+                <span class="bonus-icon"><i class="fas fa-film"></i></span>
+                <h4>حزمة مونتاج كاملة</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+SUCCESS STORY
+============================================================ -->
+<section class="section-pad" style="padding-top:20px;">
+    <div class="container">
+        <h2 class="section-title">ليش أخترت أعمل ريبل ستارت؟</h2>
+
+        <div class="story-box">
+            <p>
+                كنت زيك بالضبط — بشوف فيديوهات كتير، بجرب طرق مختلفة: شغل حر، تسويق بالعمولة، تداول، دروب شيبينج.
+                كل مرة أبدأ بحماس، وبعد شوية أحس إني بدور في دايرة مغلقة. كنت بدور على الحاجة اللي تخليني
+                أحس إني ماشي صح، لكني مش لاقيها.
+            </p>
+            <p style="margin-top:16px;">
+                لغاية ما اكتشفت السر الحقيقي: إن النجاح الحقيقي مش في إنك تجرب كل حاجة، لكن في إنك تركز على
+                حاجة واحدة وتتقنها — ودي كانت <strong>بيع المنتجات الرقمية وصناعة المحتوى</strong>.
+                لما شفت ناس عادية زيك زيّي بدأت من الصفر ونجحت، أدركت إن الفرق مش في الإمكانيات، لكن في
+                <strong>الخطة الصح</strong>.
+            </p>
+            <p style="margin-top:16px;">
+                ومن هنا قررت أشارك اللي تعلمته في <strong>ريبل ستارت</strong>، عشان أي حد عنده طموح يقدر يبدأ
+                ويوصل للي يستحقه — من غير ما يضيع سنين في التجربة والخطأ.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+YOUR CHOICE (2 cards)
+============================================================ -->
+<section class="section-pad" style="padding-top:20px;">
+    <div class="container">
+        <h2 class="section-title">أمامك خيارين</h2>
+
+        <div class="choice-grid">
+            <!-- Negative -->
+            <div class="choice-card negative">
+                <span class="choice-icon"><i class="fas fa-circle-xmark"></i></span>
+                <h4>البقاء في مكانك</h4>
+                <p>
+                    تستمر في مشاهدة الفيديوهات وتجربة الطرق العشوائية، تضيع وقتك وجهدك من غير نتيجة،
+                    وتفضل تحلم بالنجاح من غير ما تاخد خطوة جدية.
+                </p>
+            </div>
+            <!-- Positive -->
+            <div class="choice-card positive">
+                <span class="choice-icon"><i class="fas fa-circle-check"></i></span>
+                <h4>الانضمام إلى ريبل ستارت</h4>
+                <p>
+                    تبدأ رحلة منظمة خطوة بخطوة، مع خريطة واضحة ودعم مستمر، وتحول معرفتك بالذكاء الاصطناعي
+                    إلى مشروع رقمي ناجح يحقق لك دخل حقيقي.
+                </p>
+                <a href="https://www.tekrams.com/product/bf753f4b-f674-4864-ae63-9dd26145c3fa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary">
+                <span>اختر النجاح الآن</span>
+                <span class="shimmer"></span>
+                <i class="fas fa-arrow-left" style="position:relative;z-index:2;"></i>
+            </a>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ============================================================
+VALUE & PRICING (NO PRICES DISPLAYED)
+============================================================ -->
+<section class="section-pad" style="padding-top:20px;">
+    <div class="container">
+        <h2 class="section-title">كل ما ستحصل عليه في ريبل ستارت</h2>
+        <p class="section-sub">الخريطة الكاملة من الصفر خطوة بخطوة</p>
+
+        <div class="value-grid">
+            <div class="value-item"><i class="fas fa-check-circle"></i> بناء عقلية النجاح</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> أسرار وإستراتيجيات نمو الحسابات والقنوات</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> إنشاء منتجات رقمية خاصة بك</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> ستتعلم إنشاء متجر</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> ستتعلم مونتاج الفيديوهات</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> ستتعلم تصميم الصور</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> ستتعلم أسرار وإستراتيجيات التسويق بالمحتوى</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> تواصل مع ريبل في المجتمع</div>
+            <div class="value-item"><i class="fas fa-check-circle"></i> دعم من مجتمع خاص</div>
+        </div>
+
+        <div class="value-separator">
+            <span>🎁 هدايا إضافية ستحصل عليهم مجانًا</span>
+        </div>
+
+        <div class="value-grid" style="margin-top:20px;">
+            <div class="value-item"><i class="fas fa-gift"></i> منتجات رقمية جاهزة</div>
+            <div class="value-item"><i class="fas fa-gift"></i> ٥٠ فكرة منتجات رقمية ناجحة</div>
+            <div class="value-item"><i class="fas fa-gift"></i> كتاب "هندسة الذات" مجاناً</div>
+            <div class="value-item"><i class="fas fa-gift"></i> حزمة مونتاج كاملة</div>
+        </div>
+
+        <div class="value-total">
+            القيمة الإجمالية التي ستحصل عليها أكثر من <strong>٣٥٠$</strong>
+        </div>
+
+        <div class="value-cta-wrap">
+            <a href="https://www.tekrams.com/product/bf753f4b-f674-4864-ae63-9dd26145c3fa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary">
+            <span>انضم الآن وابدأ رحلتك</span>
+            <span class="shimmer"></span>
+            <i class="fas fa-arrow-left" style="position:relative;z-index:2;"></i>
+        </a>
+    </div>
+</div>
+</section>
+
+<!-- ============================================================
+FAQ (Accordion)
+============================================================ -->
+<section class="section-pad" style="padding-top:20px;">
+    <div class="container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+
+        <div class="faq-list" id="faqList">
+            <div class="faq-item active">
+                <button class="faq-question" aria-expanded="true">
+                    متى سأتمكن من الوصول؟
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">فوراً بعد إتمام الانضمام — هتقدر تبدأ فوراً وتشوف المحتوى كله من غير أي تأخير.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    لمن هذا الكورس؟
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">للطموحين والمبتدئين اللي عايزين يبدأوا مشروعهم الخاص باستخدام الذكاء الاصطناعي، من غير خبرة مسبقة.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    ليس لدي خبرة؟
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">نعم، الكورس صمم خصيصاً للمبتدئين. كل وحدة مبنية على اللي قبلها عشان تضمن إنك تفهم من الصفر.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    هل أحتاج رأس مال؟
+                    <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">لا، مش محتاج رأس مال كبير. كل الأدوات اللي هتستخدمها مجانية أو بتكلف بسيطة، واحنا هنوريك إزاي تبدأ بميزانية صفر.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer class="site-footer">
+    <div class="container">
+        &copy; 2026 ريبل ستارت، Rebl start
+    </div>
+</footer>
+
+<!-- ============================================================
+SOCIAL PROOF NOTIFICATIONS (bottom-left)
+============================================================ -->
+<div class="notification-container" id="notifContainer" aria-live="polite"></div>
+
+<!-- ============================================================
+JAVASCRIPT
+============================================================ -->
+<script>
+    (function() {
+        'use strict';
+
+        // ============================================================
+        // 1. COUNTDOWN TIMER — resets weekly (Saturday midnight)
+        // ============================================================
+        function getNextSaturdayMidnight() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sunday, 6 = Saturday
+            const daysUntilSat = day === 6 ? 0 : (6 - day);
+            const next = new Date(now);
+            next.setDate(now.getDate() + daysUntilSat);
+            next.setHours(24, 0, 0, 0);
+            return next.getTime();
+        }
+
+        let targetTime = getNextSaturdayMidnight();
+
+        function updateCountdown() {
+            const now = Date.now();
+            let diff = targetTime - now;
+
+            if (diff <= 0) {
+                targetTime = getNextSaturdayMidnight();
+                diff = targetTime - now;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ============================================================
+        // 2. HEADER SCROLL EFFECT
+        // ============================================================
+        const header = document.getElementById('siteHeader');
+        let lastScroll = 0;
+
+        function handleScroll() {
+            const scrollY = window.scrollY || window.pageYOffset;
+            if (scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            lastScroll = scrollY;
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // ============================================================
+        // 3. FAQ ACCORDION
+        // ============================================================
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(function(item) {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+
+                // Close all
+                faqItems.forEach(function(other) {
+                    other.classList.remove('active');
+                    other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // ============================================================
+        // 4. SOCIAL PROOF NOTIFICATIONS
+        // ============================================================
+        const notifData = [
+            { name: 'نايف محمد', flag: '🇸🇦' },
+            { name: 'سام', flag: '🇯🇴' },
+            { name: 'حسن جميل', flag: '🇸🇦' },
+            { name: 'سعيد الحمودي', flag: '🇦🇪' },
+            { name: 'علي الحاج خلف', flag: '🇸🇾' },
+            { name: 'Anas Albustanj', flag: '🇸🇾' },
+            { name: 'محمود عمر', flag: '🇯🇴' },
+            { name: 'Wissal alkhod', flag: '🇸🇦' },
+            { name: 'علي محمد', flag: '🇾🇪' }
+        ];
+
+        const timings = [5, 32, 64, 86, 121, 145, 175, 201, 222];
+        let notifIndex = 0;
+        const container = document.getElementById('notifContainer');
+        let activeNotifs = [];
+
+        function createNotification(data) {
+            const div = document.createElement('div');
+            div.className = 'notification';
+
+            const avatar = document.createElement('span');
+            avatar.className = 'notif-avatar';
+            avatar.textContent = data.name.charAt(0);
+            div.appendChild(avatar);
+
+            const text = document.createElement('span');
+            text.className = 'notif-text';
+            text.innerHTML = '<span class="name">' + data.name + '</span> <span class="flag">' + data.flag +
+                '</span> اشترك في الكورس وبدأ مشروعه الخاص';
+            div.appendChild(text);
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'notif-close';
+            closeBtn.setAttribute('aria-label', 'إغلاق الإشعار');
+            closeBtn.innerHTML = '&times;';
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                hideNotification(div);
+            });
+            div.appendChild(closeBtn);
+
+            container.appendChild(div);
+
+            // Auto-hide after 10-12 seconds
+            const duration = 10000 + Math.random() * 2000;
+            const timer = setTimeout(function() {
+                hideNotification(div);
+            }, duration);
+
+            // Store reference for cleanup
+            activeNotifs.push({ el: div, timer: timer });
+
+            return div;
+        }
+
+        function hideNotification(el) {
+            if (!el || el.classList.contains('hiding')) return;
+            el.classList.add('hiding');
+
+            // Remove from active list
+            const idx = activeNotifs.findIndex(function(item) { return item.el === el; });
+            if (idx !== -1) {
+                clearTimeout(activeNotifs[idx].timer);
+                activeNotifs.splice(idx, 1);
+            }
+
+            setTimeout(function() {
+                if (el.parentNode) {
+                    el.parentNode.removeChild(el);
+                }
+            }, 450);
+        }
+
+        function showNextNotification() {
+            if (notifIndex >= notifData.length) {
+                // Loop: restart
+                notifIndex = 0;
+                // Clear any lingering notifications
+                activeNotifs.forEach(function(item) {
+                    clearTimeout(item.timer);
+                    if (item.el.parentNode) {
+                        item.el.parentNode.removeChild(item.el);
+                    }
+                });
+                activeNotifs = [];
+            }
+
+            const data = notifData[notifIndex];
+            createNotification(data);
+            notifIndex++;
+
+            // Schedule next
+            const nextIdx = notifIndex;
+            if (nextIdx < timings.length) {
+                const delay = (timings[nextIdx] - timings[nextIdx - 1]) * 1000;
+                setTimeout(showNextNotification, delay);
+            } else {
+                // After last, loop with a gap
+                const gap = 15 * 1000;
+                setTimeout(function() {
+                    notifIndex = 0;
+                    showNextNotification();
+                }, gap);
+            }
+        }
+
+        // Start first notification after 5s
+        setTimeout(showNextNotification, 5000);
+
+        // ============================================================
+        // 5. TYPING EFFECT (Hero H1)
+        // ============================================================
+        const h1 = document.getElementById('heroHeadline');
+        const originalText = h1.textContent.trim();
+        h1.textContent = '';
+        h1.classList.add('typing-cursor');
+
+        let charIndex = 0;
+        let isTypingDone = false;
+
+        function typeNextChar() {
+            if (charIndex < originalText.length) {
+                h1.textContent += originalText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeNextChar, 50 + Math.random() * 40);
+            } else {
+                isTypingDone = true;
+                // Remove cursor after a moment
+                setTimeout(function() {
+                    h1.classList.remove('typing-cursor');
+                }, 1800);
+            }
+        }
+
+        // Start typing after a small delay
+        setTimeout(typeNextChar, 400);
+
+        // ============================================================
+        // 6. SCROLL ANIMATIONS (fade-up)
+        // ============================================================
+        const animElements = document.querySelectorAll(
+            '.module-card, .feature-item, .bonus-item, .choice-card, .value-item, .story-box, .faq-item'
+        );
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -20px 0px'
+            });
+
+            animElements.forEach(function(el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                observer.observe(el);
+            });
+
+            // Also observe the hero content for fade-in
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.opacity = '0';
+                heroContent.style.transform = 'translateY(20px)';
+                heroContent.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+                setTimeout(function() {
+                    heroContent.style.opacity = '1';
+                    heroContent.style.transform = 'translateY(0)';
+                }, 300);
+            }
+        } else {
+            // Fallback: show everything
+            animElements.forEach(function(el) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            });
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.opacity = '1';
+                heroContent.style.transform = 'translateY(0)';
+            }
+        }
+
+        // ============================================================
+        // 7. SMOOTH SCROLL for internal links
+        // ============================================================
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const headerHeight = document.getElementById('siteHeader').offsetHeight || 60;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+            });
+        });
+
+    })();
+</script>
+
+</body>
+</html>
